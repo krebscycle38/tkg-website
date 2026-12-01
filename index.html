@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://thekrebsgroup.com/">
 <meta property="og:title" content="The Krebs Group | Chris Krebs">
 <meta property="og:description" content="Independent advice on cyber, AI and geopolitical risk for boards and executives, from Chris Krebs, the first Director of CISA.">
-<meta property="og:image" content="https://thekrebsgroup.com/images/og-card.jpg">
+<meta property="og:image" content="https://thekrebsgroup.com/images/og-card-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://thekrebsgroup.com/">
@@ -23,7 +23,7 @@
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="images/krebs-axios.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/krebs-hero.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -81,8 +81,8 @@
   .hero .sub { margin: 0; font-size: 20px; line-height: 1.65; color: var(--ink); max-width: 600px; }
   .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 44px; }
   .textlink { font-weight: 700; font-size: 17px; text-underline-offset: 6px; }
-  .hero-photo { flex: 1 1 440px; min-width: 260px; }
-  .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; }
+  .hero-photo { flex: 0 1 420px; min-width: 260px; margin-left: auto; }
+  .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
 
   /* Dark sections + tonal geometry */
   .dark { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
@@ -165,6 +165,7 @@
   footer a { color: var(--on-dark) !important; }
 
   @media (max-width: 640px) {
+    .hero-photo { flex-basis: 100%; margin-left: 0; }
     .wrap { padding: 0 20px; }
     .hero { padding: 56px 0 80px; }
     .hero h1 { margin-bottom: 40px; }
@@ -221,7 +222,7 @@
         </div>
       </div>
       <div class="hero-photo">
-        <img src="images/krebs-axios.jpg" alt="Chris Krebs in an onstage conversation" width="1000" height="1000" fetchpriority="high">
+        <picture><source srcset="images/krebs-hero.webp" type="image/webp"><img src="images/krebs-hero.jpg" alt="Chris Krebs speaking" width="426" height="533" fetchpriority="high"></picture>
       </div>
     </div>
   </div>
