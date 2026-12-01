@@ -104,27 +104,30 @@
   /* Advisory */
   .advisory { padding: 120px 0 104px; }
   .advisory .intro { margin: 24px 0 56px; font-size: 24px; line-height: 1.5; color: var(--ink); max-width: 860px; }
-  .adv-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
-  .adv-tab { appearance: none; border: 0; border-top: 4px solid transparent; cursor: pointer; text-align: left; font: inherit; color: var(--navy); background: #dde2e8; padding: 22px 40px 22px 28px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); transition: transform .15s ease, background .15s ease; }
-  .adv-tab:hover { transform: translateY(-3px); }
+  .adv-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  .adv-tab { appearance: none; border: 0; border-top: 4px solid transparent; cursor: pointer; text-align: left; font: inherit; color: var(--navy); background: #dde2e8; padding: 22px 40px 22px 28px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); transition: background .15s ease; }
+  .adv-tab:hover { background: #e7ebf0; }
   .adv-tab:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-  .adv-tab[aria-selected="true"] { background: #fff; border-top-color: var(--navy); padding: 28px 40px 32px 28px; }
+  .adv-tab[aria-selected="true"] { background: #fff; border-top-color: var(--navy); }
   .adv-tab .num { display: block; font-size: 28px; font-weight: 300; letter-spacing: -.03em; color: var(--num); }
   .adv-tab[aria-selected="true"] .num { color: var(--red); }
   .adv-tab .tt { display: block; margin-top: 10px; font-size: 22px; line-height: 1.15; font-weight: 800; letter-spacing: -.015em; }
-  .adv-panel { background: #fff; padding: 56px; min-height: 360px; }
+  .adv-panels { display: grid; background: #fff; }
+  .adv-panel { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 56px; visibility: hidden; }
+  .adv-panel.on { visibility: visible; }
   .adv-panel .mnum { display: none; }
   .adv-panel h3 { margin: 0 0 32px; font-size: clamp(30px, 3vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; }
   .adv-panel .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 56px; }
   .adv-panel .cols p { margin: 0; font-size: 20px; line-height: 1.65; color: var(--ink); }
   .adv-panel .ev h4 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: var(--red); }
-  .adv-pager { display: flex; align-items: center; gap: 20px; margin-top: 48px; }
+  .adv-pager { display: flex; align-items: center; gap: 20px; margin-top: auto; padding-top: 48px; }
   .adv-pager .bars { display: flex; flex-direction: column; gap: 5px; }
   .adv-pager i { display: block; height: 10px; background: #c3cad4; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); cursor: pointer; }
   .adv-pager .of { font-family: var(--mono); font-size: 14px; color: var(--muted); }
   @media (max-width: 760px) {
     .adv-tabs, .adv-pager { display: none; }
-    .adv-panel, .adv-panel[hidden] { display: block; background: transparent; padding: 40px 0 48px; min-height: 0; border-top: 2px solid var(--navy); }
+    .adv-panels { display: block; background: transparent; }
+    .adv-panel { display: block; visibility: visible; background: transparent; padding: 40px 0 48px; border-top: 2px solid var(--navy); }
     .adv-panel .mnum { display: block; margin-bottom: 8px; font-size: 32px; font-weight: 300; color: var(--num); }
     .adv-panel h3 { margin-bottom: 20px; }
     .adv-panel .cols p { font-size: 18px; }
@@ -273,7 +276,8 @@
       <button class="adv-tab" role="tab" id="adv-tab-02" aria-controls="adv-02" aria-selected="false" tabindex="-1"><span class="num">02</span><span class="tt">Cyber and AI Risk Governance</span></button>
       <button class="adv-tab" role="tab" id="adv-tab-03" aria-controls="adv-03" aria-selected="false" tabindex="-1"><span class="num">03</span><span class="tt">Crisis and Resilience</span></button>
     </div>
-    <div class="adv-panel" role="tabpanel" id="adv-01" aria-labelledby="adv-tab-01">
+    <div class="adv-panels">
+    <div class="adv-panel on" role="tabpanel" id="adv-01" aria-labelledby="adv-tab-01">
       <span class="mnum" aria-hidden="true">01</span>
       <h3>Geopolitical and Technology Risk</h3>
       <div class="cols">
@@ -288,7 +292,7 @@
         <span class="of">01 of 03</span>
       </div>
     </div>
-    <div class="adv-panel" role="tabpanel" id="adv-02" aria-labelledby="adv-tab-02" hidden>
+    <div class="adv-panel" role="tabpanel" id="adv-02" aria-labelledby="adv-tab-02">
       <span class="mnum" aria-hidden="true">02</span>
       <h3>Cyber and AI Risk Governance</h3>
       <div class="cols">
@@ -303,7 +307,7 @@
         <span class="of">02 of 03</span>
       </div>
     </div>
-    <div class="adv-panel" role="tabpanel" id="adv-03" aria-labelledby="adv-tab-03" hidden>
+    <div class="adv-panel" role="tabpanel" id="adv-03" aria-labelledby="adv-tab-03">
       <span class="mnum" aria-hidden="true">03</span>
       <h3>Crisis and Resilience</h3>
       <div class="cols">
@@ -317,6 +321,7 @@
         <span class="bars" aria-hidden="true"><i data-i="0" style="width:72px"></i><i data-i="1" style="width:58px"></i><i data-i="2" style="width:44px"></i></span>
         <span class="of">03 of 03</span>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -435,7 +440,8 @@
       var on = j === i;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
+      panels[j].classList.toggle('on', on);
+      panels[j].setAttribute('aria-hidden', on ? 'false' : 'true');
     });
     document.querySelectorAll('.adv-pager').forEach(function (pg) {
       pg.querySelectorAll('i').forEach(function (b, j) { b.style.background = j === i ? '#1b2a4a' : ''; });
