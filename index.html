@@ -104,13 +104,31 @@
   /* Advisory */
   .advisory { padding: 120px 0 104px; }
   .advisory .intro { margin: 24px 0 56px; font-size: 24px; line-height: 1.5; color: var(--ink); max-width: 860px; }
-  .svc { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 64px 0 72px; border-top: 2px solid var(--navy); }
-  .svc .n { flex: 0 0 72px; font-size: 44px; line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--num); }
-  .svc .body { flex: 1 1 760px; min-width: 0; }
-  .svc h3 { margin: 0 0 32px; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; }
-  .svc .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 56px; }
-  .svc .cols p { margin: 0; font-size: 20px; line-height: 1.65; color: var(--ink); }
-  .svc .ev h4 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: var(--red); }
+  .adv-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+  .adv-tab { appearance: none; border: 0; border-top: 4px solid transparent; cursor: pointer; text-align: left; font: inherit; color: var(--navy); background: #dde2e8; padding: 22px 40px 22px 28px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); transition: transform .15s ease, background .15s ease; }
+  .adv-tab:hover { transform: translateY(-3px); }
+  .adv-tab:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .adv-tab[aria-selected="true"] { background: #fff; border-top-color: var(--navy); padding: 28px 40px 32px 28px; }
+  .adv-tab .num { display: block; font-size: 28px; font-weight: 300; letter-spacing: -.03em; color: var(--num); }
+  .adv-tab[aria-selected="true"] .num { color: var(--red); }
+  .adv-tab .tt { display: block; margin-top: 10px; font-size: 22px; line-height: 1.15; font-weight: 800; letter-spacing: -.015em; }
+  .adv-panel { background: #fff; padding: 56px; min-height: 360px; }
+  .adv-panel .mnum { display: none; }
+  .adv-panel h3 { margin: 0 0 32px; font-size: clamp(30px, 3vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; }
+  .adv-panel .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 56px; }
+  .adv-panel .cols p { margin: 0; font-size: 20px; line-height: 1.65; color: var(--ink); }
+  .adv-panel .ev h4 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: var(--red); }
+  .adv-pager { display: flex; align-items: center; gap: 20px; margin-top: 48px; }
+  .adv-pager .bars { display: flex; flex-direction: column; gap: 5px; }
+  .adv-pager i { display: block; height: 10px; background: #c3cad4; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); cursor: pointer; }
+  .adv-pager .of { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .adv-tabs, .adv-pager { display: none; }
+    .adv-panel, .adv-panel[hidden] { display: block; background: transparent; padding: 40px 0 48px; min-height: 0; border-top: 2px solid var(--navy); }
+    .adv-panel .mnum { display: block; margin-bottom: 8px; font-size: 32px; font-weight: 300; color: var(--num); }
+    .adv-panel h3 { margin-bottom: 20px; }
+    .adv-panel .cols p { font-size: 18px; }
+  }
 
   /* How we work */
   .how { background: var(--panel); padding: 112px 0; }
@@ -175,9 +193,7 @@
     .pov, .contact { padding-top: 96px; }
     .advisory, .writing, .founder { padding: 80px 0; }
     .how { padding: 80px 0; }
-    .svc { padding: 40px 0 48px; }
-    .svc .n { flex-basis: 100%; font-size: 32px; }
-    .svc .cols p, .founder p, .hero .sub { font-size: 18px; }
+    .founder p, .hero .sub { font-size: 18px; }
     nav { gap: 4px 18px; font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -252,45 +268,54 @@
     <h2 class="sec" id="advisory-h">Advisory</h2>
     <p class="intro">Understand your exposure. Anticipate what&#8217;s coming. Make better decisions under pressure.</p>
 
-    <div class="svc">
-      <div class="n" aria-hidden="true">01</div>
-      <div class="body">
-        <h3>Geopolitical and Technology Risk</h3>
-        <div class="cols">
-          <p>Briefings for leadership teams and boards on the U.S.-China race for AI and the chips that power it, supply chain and economic security, how Washington is responding, and what it means for your business. Counsel on how AI and cyber policy gets made, and where it is likely to land.</p>
-          <div class="ev">
-            <h4>Recent engagements</h4>
-            <p>Briefings for the boards of a global systemically important bank, a major U.S. airline and a national industry association. Counsel to companies on how shifts in Washington&#8217;s policy and politics are likely to play out.</p>
-          </div>
+    <div class="adv-tabs" role="tablist" aria-label="Advisory services">
+      <button class="adv-tab" role="tab" id="adv-tab-01" aria-controls="adv-01" aria-selected="true" tabindex="0"><span class="num">01</span><span class="tt">Geopolitical and Technology Risk</span></button>
+      <button class="adv-tab" role="tab" id="adv-tab-02" aria-controls="adv-02" aria-selected="false" tabindex="-1"><span class="num">02</span><span class="tt">Cyber and AI Risk Governance</span></button>
+      <button class="adv-tab" role="tab" id="adv-tab-03" aria-controls="adv-03" aria-selected="false" tabindex="-1"><span class="num">03</span><span class="tt">Crisis and Resilience</span></button>
+    </div>
+    <div class="adv-panel" role="tabpanel" id="adv-01" aria-labelledby="adv-tab-01">
+      <span class="mnum" aria-hidden="true">01</span>
+      <h3>Geopolitical and Technology Risk</h3>
+      <div class="cols">
+        <p>Briefings for leadership teams and boards on the U.S.-China race for AI and the chips that power it, supply chain and economic security, how Washington is responding, and what it means for your business. Counsel on how AI and cyber policy gets made, and where it is likely to land.</p>
+        <div class="ev">
+          <h4>Recent engagements</h4>
+          <p>Briefings for the boards of a global systemically important bank, a major U.S. airline and a national industry association. Counsel to companies on how shifts in Washington&#8217;s policy and politics are likely to play out.</p>
         </div>
       </div>
-    </div>
-
-    <div class="svc">
-      <div class="n" aria-hidden="true">02</div>
-      <div class="body">
-        <h3>Cyber and AI Risk Governance</h3>
-        <div class="cols">
-          <p>A straight assessment of whether your cyber and AI programs match your actual exposure, and what to fix first. This risk belongs to the whole enterprise, not just the security team: clear ownership, real decision authority, and a response that has been practiced.</p>
-          <div class="ev">
-            <h4>Recent engagements</h4>
-            <p>Cybersecurity and AI governance reviews, counsel to global CISOs on emerging nation-state threats, and an ongoing engagement with the CIO and CISO of a major European bank.</p>
-          </div>
-        </div>
+      <div class="adv-pager">
+        <span class="bars" aria-hidden="true"><i data-i="0" style="width:72px"></i><i data-i="1" style="width:58px"></i><i data-i="2" style="width:44px"></i></span>
+        <span class="of">01 of 03</span>
       </div>
     </div>
-
-    <div class="svc">
-      <div class="n" aria-hidden="true">03</div>
-      <div class="body">
-        <h3>Crisis and Resilience</h3>
-        <div class="cols">
-          <p>Exercises built on where current events are heading, to test how leadership decides under pressure. Response planning before an incident, and direct advice to leadership during one.</p>
-          <div class="ev">
-            <h4>Recent engagements</h4>
-            <p>Advising companies responding to nation-state threat actors and to criminals using agentic offensive frameworks; geopolitical crisis simulations for public-company boards, including a scenario in which the White House singles out the company.</p>
-          </div>
+    <div class="adv-panel" role="tabpanel" id="adv-02" aria-labelledby="adv-tab-02" hidden>
+      <span class="mnum" aria-hidden="true">02</span>
+      <h3>Cyber and AI Risk Governance</h3>
+      <div class="cols">
+        <p>A straight assessment of whether your cyber and AI programs match your actual exposure, and what to fix first. This risk belongs to the whole enterprise, not just the security team: clear ownership, real decision authority, and a response that has been practiced.</p>
+        <div class="ev">
+          <h4>Recent engagements</h4>
+          <p>Cybersecurity and AI governance reviews, counsel to global CISOs on emerging nation-state threats, and an ongoing engagement with the CIO and CISO of a major European bank.</p>
         </div>
+      </div>
+      <div class="adv-pager">
+        <span class="bars" aria-hidden="true"><i data-i="0" style="width:72px"></i><i data-i="1" style="width:58px"></i><i data-i="2" style="width:44px"></i></span>
+        <span class="of">02 of 03</span>
+      </div>
+    </div>
+    <div class="adv-panel" role="tabpanel" id="adv-03" aria-labelledby="adv-tab-03" hidden>
+      <span class="mnum" aria-hidden="true">03</span>
+      <h3>Crisis and Resilience</h3>
+      <div class="cols">
+        <p>Exercises built on where current events are heading, to test how leadership decides under pressure. Response planning before an incident, and direct advice to leadership during one.</p>
+        <div class="ev">
+          <h4>Recent engagements</h4>
+          <p>Advising companies responding to nation-state threat actors and to criminals using agentic offensive frameworks; geopolitical crisis simulations for public-company boards, including a scenario in which the White House singles out the company.</p>
+        </div>
+      </div>
+      <div class="adv-pager">
+        <span class="bars" aria-hidden="true"><i data-i="0" style="width:72px"></i><i data-i="1" style="width:58px"></i><i data-i="2" style="width:44px"></i></span>
+        <span class="of">03 of 03</span>
       </div>
     </div>
   </div>
@@ -401,5 +426,38 @@
 </section>
 
 </main>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.adv-tab'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  function show(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    document.querySelectorAll('.adv-pager').forEach(function (pg) {
+      pg.querySelectorAll('i').forEach(function (b, j) { b.style.background = j === i ? '#1b2a4a' : ''; });
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = tabs.length, to = null;
+      if (k === 'ArrowRight') to = (i + 1) % n;
+      else if (k === 'ArrowLeft') to = (i - 1 + n) % n;
+      else if (k === 'Home') to = 0;
+      else if (k === 'End') to = n - 1;
+      if (to !== null) { e.preventDefault(); show(to, true); }
+    });
+  });
+  document.querySelectorAll('.adv-pager i').forEach(function (b) {
+    b.addEventListener('click', function () { show(+b.dataset.i); });
+  });
+  show(0);
+})();
+</script>
 </body>
 </html>
