@@ -18,7 +18,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"ProfessionalService","@id":"https://thekrebsgroup.com/#org","name":"The Krebs Group","url":"https://thekrebsgroup.com/","email":"info@thekrebsgroup.com","areaServed":"Worldwide","description":"Independent advice on cyber, AI and geopolitical risk for boards and executives.","founder":{"@id":"https://thekrebsgroup.com/#krebs"}},
-{"@type":"Person","@id":"https://thekrebsgroup.com/#krebs","name":"Chris Krebs","jobTitle":"Founder and Principal","sameAs":["https://www.linkedin.com/in/christopherckrebs/"],"worksFor":{"@id":"https://thekrebsgroup.com/#org"},"description":"First Director of the Cybersecurity and Infrastructure Security Agency (CISA)"}
+{"@type":"Person","@id":"https://thekrebsgroup.com/#krebs","name":"Chris Krebs","jobTitle":"Founder and Principal","sameAs":["https://www.linkedin.com/in/christopherckrebs/","https://x.com/C_C_Krebs"],"worksFor":{"@id":"https://thekrebsgroup.com/#org"},"description":"First Director of the Cybersecurity and Infrastructure Security Agency (CISA)"}
 ]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -67,9 +67,12 @@
   .brand b { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
   .mark { display: flex; flex-direction: column; gap: 3px; }
   .mark span { display: block; height: 3px; clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 100%, 0 100%); }
-  nav { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 15px; font-weight: 600; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 15px; font-weight: 600; }
   nav a { text-decoration: none; padding: 6px 0; }
   nav a.cta { font-weight: 800; }
+  nav .social { display: inline-flex; align-items: center; gap: 14px; padding-left: 20px; border-left: 1px solid var(--rule-2); }
+  nav .social a { display: inline-flex; color: var(--navy); padding: 6px 0; }
+  nav .social a:hover { color: var(--red); }
 
   /* Hero */
   .hero { padding: 96px 0 120px; }
@@ -197,7 +200,8 @@
     .advisory, .writing, .founder { padding: 80px 0; }
     .how { padding: 80px 0; }
     .founder p, .hero .sub { font-size: 18px; }
-    nav { gap: 4px 18px; font-size: 14px; }
+    nav { gap: 4px 14px; font-size: 14px; }
+    nav .social { border-left: 0; padding-left: 2px; gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -224,6 +228,10 @@
       <a href="#founder">Founder</a>
       <a href="#writing">Writing</a>
       <a class="cta" href="#contact">Contact</a>
+      <span class="social">
+        <a href="https://x.com/C_C_Krebs" target="_blank" rel="noopener" aria-label="Chris Krebs on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com/in/christopherckrebs/" target="_blank" rel="noopener" aria-label="Chris Krebs on LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      </span>
     </nav>
   </div>
 </header>
@@ -261,7 +269,7 @@
     <p class="label"><span class="taper"></span>What we&#8217;re seeing <time datetime="2026-12">December 2026</time></p>
     <h2 id="seeing-h">It&#8217;s never going to be a good time to migrate.</h2>
     <p class="pov-sub">Two frontier AI labs independently found weaknesses in today&#8217;s encryption, disclosed them to the government, and backed NSA&#8217;s call to move to quantum-resistant cryptography. The attack isn&#8217;t practical yet. But AI is speeding up the search, and the labs aren&#8217;t the only ones looking. Holidays, change freezes and outages won&#8217;t make the next quarter any easier.</p>
-    <p class="byline">Chris Krebs</p>
+    <p class="byline">Chris Krebs · <a href="https://x.com/C_C_Krebs" target="_blank" rel="noopener">More on X →</a></p>
   </div>
 </section>
 
@@ -426,7 +434,7 @@
     </div>
     <footer>
       <span>© 2026 The Krebs Group LLC · Washington, DC</span>
-      <span><a href="https://www.linkedin.com/in/christopherckrebs/" target="_blank" rel="noopener">LinkedIn</a> · <a href="products.html">Products</a></span>
+      <span><a href="products.html">Products</a></span>
     </footer>
   </div>
 </section>
