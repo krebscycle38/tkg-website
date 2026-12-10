@@ -60,6 +60,16 @@
   .btn.line { background: transparent; color: var(--navy); border: 2px solid var(--navy); padding: 13px 20px; font-size: 15px; font-weight: 700; }
   .btn.line:hover { background: var(--navy); color: #fff; }
 
+  /* Top bar */
+  .topbar { display: block; background: var(--navy); color: #fff; text-decoration: none; }
+  .topbar:hover { color: #fff; background: #22345a; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 11px; padding-bottom: 11px; font-size: 15px; text-align: center; }
+  .topbar .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; flex: none; }
+  .topbar .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red-dark); }
+  .topbar .t { color: var(--on-dark); }
+  .topbar:focus-visible { outline: 3px solid var(--red-dark); outline-offset: -3px; }
+  @media (max-width: 640px) { .topbar .wrap { font-size: 14px; justify-content: flex-start; text-align: left; } .topbar .hl { display: none; } }
+
   /* Header */
   header { position: sticky; top: 0; z-index: 10; background: rgba(239,241,244,.96); border-bottom: 1px solid var(--rule); }
   header .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
@@ -211,6 +221,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<a id="latest" class="topbar" href="https://www.washingtonpost.com/opinions/2026/12/10/how-congress-can-combat-world-ai-digital-crooks/" target="_blank" rel="noopener">
+  <span class="wrap"><span class="tag">Latest</span><span class="t">New op-ed in The Washington Post<span class="hl">: How an emaciated government can counter a new world of digital crooks</span> →</span></span>
+</a>
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="The Krebs Group, home">
@@ -366,12 +379,6 @@
   <div class="wrap">
     <span class="taper"></span>
     <h2 class="sec" id="writing-h">Writing and commentary</h2>
-
-    <a id="latest" class="latest" href="https://www.washingtonpost.com/opinions/2026/12/10/how-congress-can-combat-world-ai-digital-crooks/" target="_blank" rel="noopener">
-      <span class="tag">Latest</span>
-      <span class="t">New op-ed in The Washington Post: How an emaciated government can counter a new world of digital crooks →</span>
-      <span class="meta">The Washington Post · Dec 10, 2026</span>
-    </a>
 
     <div class="feature">
       <a href="https://www.washingtonpost.com/opinions/2026/12/10/how-congress-can-combat-world-ai-digital-crooks/" target="_blank" rel="noopener"><span class="src">Op-ed · The Washington Post</span><span class="t">How an emaciated government can counter a new world of digital crooks ↗</span></a>
